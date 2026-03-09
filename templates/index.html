@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>QRコード生成ツール</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+<h1>QRコード生成ツール</h1>
+
+<form method="post">
+
+<label>テキスト</label><br>
+<input type="text" name="text" value="{{ text }}" required style="width:100%"><br>
+
+<label>サイズ(px)</label><br>
+<input type="number" name="size" value="{{ size }}" min="100" max="{{ MAX_SIZE }}"><br>
+
+<label>余白(border)</label><br>
+<input type="number" name="border" value="{{ border }}" min="0" max="10"><br>
+
+<label>誤り訂正</label><br>
+<select name="level">
+<option value="L" {% if level=="L" %}selected{% endif %}>L</option>
+<option value="M" {% if level=="M" %}selected{% endif %}>M</option>
+<option value="Q" {% if level=="Q" %}selected{% endif %}>Q</option>
+<option value="H" {% if level=="H" %}selected{% endif %}>H</option>
+</select>
+
+<br><br>
+
+<button type="submit">QR生成</button>
+
+</form>
+
+{% if error %}
+<div class="error">{{ error }}</div>
+{% endif %}
+
+{% if result_img %}
+<div>
+<img src="{{ result_img }}">
+<br>
+<a href="{{ result_img }}" download="qr.png">PNGダウンロード</a>
+</div>
+{% endif %}
+
+</div>
+
+</body>
+</html>
